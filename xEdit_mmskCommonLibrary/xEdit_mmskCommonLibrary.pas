@@ -567,28 +567,23 @@ begin
 end;
 
 function IsNPCFemale(npc: IInterface): boolean;
-var
-  npcFlags: IInterface;
 begin
   Result := False;
-  if Assigned(npc) then begin
-    npcFlags := ElementByPath(npc, 'ACBS - Configuration');
-    if GetElementEditValues(npcFlags, 'Flags\Female') = 1 then
-      Result := True;
+  if not Assigned(npc) then begin
+    AddMessage('IsNPCFemale: NPC Record is not assigned.');
+    Exit;
   end;
+  Result := GetElementEditValues(npc, 'ACBS - Configuration\Flags\Female') = '1';
 end;
 
 function IsNPCUsingTraits(npc: IInterface): boolean;
-var
-  templateFlags: IInterface;
 begin
   Result := False;
-  if Assigned(npc) then begin
-    templateFlags := ElementByPath(npc, 'ACBS - Configuration\Template Flags');
-    if Assigned(templateFlags) then
-      if GetElementNativeValues(templateFlags, 'Use Traits') <> 0 then
-        Result := True;
+  if not Assigned(npc) then begin
+    AddMessage('IsNPCUsingTraits: NPC Record is not assigned.');
+    Exit;
   end;
+  Result := GetElementEditValues(npc, 'ACBS - Configuration\Template Flags\Use Traits') = '1';
 end;
 
 function IsFlagSet(flagContainer: IInterface; flagName: string): Boolean;
