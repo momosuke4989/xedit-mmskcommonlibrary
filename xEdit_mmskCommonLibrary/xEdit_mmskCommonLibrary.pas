@@ -591,6 +591,16 @@ begin
   end;
 end;
 
+function IsFlagSet(flagContainer: IInterface; flagName: string): Boolean;
+begin
+  Result := False;
+  if not Assigned(flagContainer) then begin
+    AddMessage('IsFlagSet: flagContainer is not assigned.');
+    Exit;
+  end;
+  Result := GetElementEditValues(flagContainer, flagName) = '1';
+end;
+
 // 指定パスの要素が参照するリンク先のマスターレコードを取得する
 // 参照が設定されていない、またはオーバーライドの場合はマスターレコードを返す
 // 要素自体が存在しない場合はNilを返す
@@ -606,3 +616,28 @@ begin
 end;
 
 end.
+
+// NPCレコードを参照しているACHRレコードを探索し、見つかったレコードを返す
+function FindNPCPlacedRecord(baseNPCRecord: IwbMainRecord;): IwbMainRecord;
+var
+  refRecord: IwbMainRecord;
+  i: integer;
+  findRecordFlag: boolean;
+begin
+  Result := nil;
+  findRecordFlag := false;
+  for i := 0 to Pred(ReferencedByCount(baseNPCRecord)) do begin
+    // Scan for records that reference the replaced NPC record
+    refRecord := ReferencedByIndex(baseNPCRecord, i);
+    //AddMessage(IntToStr(i) + '. RefernceRecord Signature: ' + Signature(refRecord));
+    if Signature(refRecord) = 'ACHR' then begin
+      Result := refRecord;
+      findRecordFlag := true;
+      break;
+    end;
+  end;
+  if findRecordFlag then
+    AddMessage('Success to find ACHR record.')
+  else
+    AddMessage('Failed to find ACHR record.');
+end;
