@@ -19,7 +19,9 @@ function PadLeftZero(const s: string; targetLength: Integer): string;
 function FindRecordByRecordID(const recordID, signature: string; useFormID: boolean): IwbMainRecord;
 function IsNPCFemale(npc: IInterface): boolean;
 function IsNPCUsingTraits(npc: IInterface): boolean;
+function IsFlagSet(flagContainer: IInterface; flagName: string): Boolean;
 function GetLinkedMasterRecord(const sourceRecord: IInterface; const path: string): IwbMainRecord;
+function FindNPCPlacedRecord(baseNPCRecord: IwbMainRecord): IwbMainRecord;
 
 implementation
 
